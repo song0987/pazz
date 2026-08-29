@@ -8,156 +8,200 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  background:#f0f0f3;
+  background:#0a1628;
   min-height:100vh;
   display:flex;flex-direction:column;align-items:center;
-  overflow:hidden;
+  overflow:hidden;color:#fff;
 }
+/* 顶部栏 */
 .top-bar{
-  width:100%;max-width:420px;
+  width:100%;max-width:440px;
   display:flex;align-items:center;justify-content:space-between;
-  padding:14px 18px 8px;
+  padding:12px 14px 6px;gap:8px;
 }
-.icon-btn{
-  width:38px;height:38px;border:none;background:transparent;
-  font-size:24px;cursor:pointer;color:#2a2a4e;
-  display:flex;align-items:center;justify-content:center;
-}
-.level-title{font-size:21px;font-weight:800;color:#1a1a3e;letter-spacing:0.5px}
-
-.status-bar{
-  width:100%;max-width:420px;
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  padding:4px 16px 14px;
-}
-.pill{
+.top-pill{
   display:flex;align-items:center;gap:6px;
-  background:#fff;border-radius:20px;
-  padding:6px 14px;
-  box-shadow:0 1px 5px rgba(0,0,0,0.06);
-  font-size:14px;font-weight:700;color:#1a1a3e;
+  border:none;border-radius:14px;
+  padding:8px 14px;font-size:15px;font-weight:700;color:#fff;
+  cursor:default;
 }
-.pill .ic{font-size:15px}
-.hearts{display:flex;gap:2px}
-.heart{font-size:17px;transition:0.3s}
-.heart.lost{filter:grayscale(1);opacity:0.25;transform:scale(0.85)}
-.diff-tag{
-  font-size:12px;color:#777;font-weight:600;
-  background:#e8e8ee;border-radius:10px;padding:4px 11px;
-}
-
-.canvas-wrap{
-  flex:1;width:100%;max-width:420px;
+.top-pill.coin{background:linear-gradient(135deg,#f5b800,#e0a000)}
+.top-pill.heart{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.top-pill.theme{background:linear-gradient(135deg,#5b8def,#4a7dff);cursor:pointer}
+.top-pill.level{background:linear-gradient(135deg,#5b8def,#4a7dff)}
+.back-btn{
+  width:44px;height:44px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,#5b8def,#4a7dff);
+  color:#fff;font-size:24px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  padding:8px;
+  position:absolute;left:14px;top:60px;z-index:10;
+}
+/* 画布 */
+.canvas-wrap{
+  flex:1;width:100%;max-width:440px;
+  display:flex;align-items:center;justify-content:center;
+  padding:8px;position:relative;
 }
 canvas{
-  background:#fff;border-radius:18px;
-  box-shadow:0 4px 24px rgba(0,0,0,0.09);
+  background:#0d1b2a;border-radius:18px;
   touch-action:none;
 }
-
+/* 底部栏 */
 .bottom-bar{
-  width:100%;max-width:420px;
-  display:flex;align-items:center;justify-content:center;gap:28px;
-  padding:14px 16px 22px;
+  width:100%;max-width:440px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px 24px;
 }
-.circle-btn{
-  width:54px;height:54px;border-radius:50%;border:none;
-  background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.12);
-  font-size:23px;cursor:pointer;
+.sq-btn{
+  width:56px;height:56px;border:none;border-radius:16px;
+  background:linear-gradient(135deg,#5b8def,#4a7dff);
+  color:#fff;font-size:24px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  transition:transform 0.15s;position:relative;
+  position:relative;box-shadow:0 3px 10px rgba(74,125,255,0.3);
 }
-.circle-btn:active{transform:scale(0.9)}
-.circle-btn .badge{
-  position:absolute;top:-3px;right:-3px;
-  background:#4a7dff;color:#fff;
-  font-size:10px;font-weight:800;
-  min-width:19px;height:19px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;padding:0 4px;
+.sq-btn:active{transform:scale(0.93)}
+.sq-btn .sub{font-size:10px;position:absolute;bottom:3px;opacity:0.8}
+.time-pill{
+  background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+  border-radius:20px;padding:9px 22px;
+  font-size:15px;font-weight:700;color:#fff;
+  box-shadow:0 3px 10px rgba(124,58,237,0.3);
 }
-
+/* Blocked提示 */
+.blocked-toast{
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+  background:rgba(20,20,40,0.92);color:#fff;
+  padding:10px 24px;border-radius:20px;
+  font-size:15px;font-weight:600;z-index:50;
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.blocked-toast.show{opacity:1}
+/* 弹窗 */
 .popup-mask{
-  position:fixed;inset:0;background:rgba(0,0,0,0.45);
+  position:fixed;inset:0;background:rgba(5,10,25,0.75);
   display:none;align-items:center;justify-content:center;
-  z-index:100;backdrop-filter:blur(3px);
+  z-index:100;backdrop-filter:blur(4px);
 }
 .popup-mask.show{display:flex}
-.popup{
-  background:#fff;border-radius:22px;padding:30px 24px;
+.win-popup{text-align:center;max-width:340px;width:88%}
+.completed-tag{
+  display:inline-block;
+  background:linear-gradient(135deg,#5b8def,#4a7dff);
+  border-radius:24px;padding:10px 30px;
+  font-size:16px;font-weight:800;letter-spacing:3px;color:#fff;
+  margin-bottom:16px;
+}
+.win-title{
+  font-size:48px;font-weight:900;
+  color:#3a4a6a;line-height:1.1;margin-bottom:14px;
+  letter-spacing:2px;
+}
+.win-time{
+  display:inline-block;
+  background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+  border-radius:20px;padding:10px 28px;
+  font-size:18px;font-weight:700;color:#fff;
+  margin-bottom:20px;
+}
+.next-btn{
+  display:block;width:100%;padding:16px;
+  border:none;border-radius:16px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#fff;font-size:19px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 16px rgba(34,197,94,0.4);
+}
+.next-btn:active{transform:scale(0.98)}
+.retry-btn{
+  display:block;width:100%;padding:14px;margin-top:10px;
+  border:none;border-radius:16px;
+  background:#2a3a5a;color:#fff;font-size:16px;font-weight:600;cursor:pointer;
+}
+/* 首页弹窗 */
+.home-popup{
+  background:#0d1b2a;border-radius:22px;padding:34px 26px;
   text-align:center;max-width:320px;width:86%;
-  box-shadow:0 12px 44px rgba(0,0,0,0.2);
-  animation:popIn 0.3s ease;
+  border:1px solid #1e3050;
 }
-@keyframes popIn{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
-.popup .big-emoji{font-size:52px;margin-bottom:8px}
-.popup h2{font-size:23px;color:#1a1a3e;margin-bottom:8px}
-.popup p{font-size:14px;color:#666;margin-bottom:18px;line-height:1.6}
-.popup-btn{
-  width:100%;padding:13px;border:none;border-radius:13px;
-  background:#4a7dff;color:#fff;font-size:16px;font-weight:700;
-  cursor:pointer;margin-top:6px;transition:0.15s;
+.home-popup .big-emoji{font-size:54px;margin-bottom:10px}
+.home-popup h2{font-size:26px;color:#fff;margin-bottom:10px}
+.home-popup p{font-size:14px;color:#8a9ab8;margin-bottom:22px;line-height:1.7}
+.start-btn{
+  width:100%;padding:15px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#5b8def,#4a7dff);
+  color:#fff;font-size:18px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 16px rgba(74,125,255,0.4);
 }
-.popup-btn:active{transform:scale(0.97)}
-.popup-btn.ghost{background:#f0f0f5;color:#333;margin-top:9px}
+/* 失败弹窗 */
+.lose-popup{
+  background:#0d1b2a;border-radius:22px;padding:30px 24px;
+  text-align:center;max-width:320px;width:86%;
+  border:1px solid #1e3050;
+}
+.lose-popup .big-emoji{font-size:50px;margin-bottom:8px}
+.lose-popup h2{font-size:22px;color:#fff;margin-bottom:8px}
+.lose-popup p{font-size:14px;color:#8a9ab8;margin-bottom:18px}
+/* 纸屑 */
+.confetti{
+  position:fixed;width:10px;height:10px;z-index:99;
+  pointer-events:none;border-radius:2px;
+}
 </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <button class="icon-btn" onclick="goHome()">&#8249;</button>
-  <div class="level-title">Level <span id="levelNum">1</span></div>
-  <button class="icon-btn" id="soundBtn" onclick="toggleSound()">&#128266;</button>
+  <div class="top-pill coin"><span>&#129689;</span><span id="coinCount">0</span></div>
+  <div class="top-pill heart"><span>&#10084;</span><span id="heartCount">3</span></div>
+  <div class="top-pill theme" onclick="toggleSound()"><span id="soundIcon">&#9728;</span></div>
+  <div class="top-pill level">Level <span id="levelNum">1</span></div>
 </div>
 
-<div class="status-bar">
-  <div class="pill"><span class="ic">&#128467;</span><span id="remainCount">0</span></div>
-  <div class="hearts" id="hearts">
-    <span class="heart">&#10084;</span><span class="heart">&#10084;</span><span class="heart">&#10084;</span>
-  </div>
-  <div class="diff-tag" id="diffTag">简单</div>
-</div>
+<button class="back-btn" onclick="goHome()">&#8249;</button>
 
 <div class="canvas-wrap">
   <canvas id="gameCanvas"></canvas>
 </div>
 
 <div class="bottom-bar">
-  <button class="circle-btn" onclick="useHint()" title="提示">
-    &#128161;<span class="badge" id="hintBadge">3</span>
+  <button class="sq-btn" onclick="useHint()" title="提示">
+    #<span class="sub">GRID</span>
   </button>
-  <button class="circle-btn" onclick="resetLevel()" title="重置">&#128260;</button>
+  <div class="time-pill">Time: <span id="timeDisplay">0.0s</span></div>
+  <button class="sq-btn" onclick="useHint()" title="搜索提示">
+    &#128269;<span class="sub" id="hintSub">(50)</span>
+  </button>
 </div>
+
+<div class="blocked-toast" id="blockedToast">Blocked! 3 lives left</div>
 
 <!-- 胜利 -->
 <div class="popup-mask" id="winPopup">
-  <div class="popup">
-    <div class="big-emoji">&#127881;</div>
-    <h2>恭喜通关！</h2>
-    <p>所有箭头都已飞出棋盘</p>
-    <button class="popup-btn" onclick="nextLevel()">下一关</button>
-    <button class="popup-btn ghost" onclick="resetLevel()">重玩本关</button>
+  <div class="win-popup">
+    <div class="completed-tag">&#10005; COMPLETED &#10005;</div>
+    <div class="win-title">WOW<br>YOU WON</div>
+    <div class="win-time">Time: <span id="winTime">0.0s</span></div>
+    <button class="next-btn" onclick="nextLevel()">Next Level &#10145;</button>
+    <button class="retry-btn" onclick="resetLevel()">重玩本关</button>
   </div>
 </div>
 
 <!-- 失败 -->
 <div class="popup-mask" id="losePopup">
-  <div class="popup">
+  <div class="lose-popup">
     <div class="big-emoji">&#128533;</div>
     <h2>生命用完了</h2>
     <p>箭头撞到一起了，再试一次吧！</p>
-    <button class="popup-btn" onclick="resetLevel()">重新开始</button>
+    <button class="start-btn" onclick="resetLevel()">重新开始</button>
   </div>
 </div>
 
 <!-- 首页 -->
 <div class="popup-mask show" id="homePopup">
-  <div class="popup">
+  <div class="home-popup">
     <div class="big-emoji">&#129504;</div>
     <h2>方向迷宫</h2>
     <p>点击箭头，让它朝指向方向飞出棋盘。<br>小心不要撞到其他箭头！</p>
-    <button class="popup-btn" onclick="startGame()">开始游戏</button>
+    <button class="start-btn" onclick="startGame()">开始游戏</button>
   </div>
 </div>
 
@@ -167,7 +211,7 @@ let audioCtx=null, soundOn=true;
 function initAudio(){
   if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
 }
-function tone(freq,dur,type='sine',vol=0.14){
+function tone(freq,dur,type='sine',vol=0.13){
   if(!soundOn||!audioCtx)return;
   const o=audioCtx.createOscillator(),g=audioCtx.createGain();
   o.type=type;o.frequency.value=freq;
@@ -176,67 +220,257 @@ function tone(freq,dur,type='sine',vol=0.14){
   o.connect(g);g.connect(audioCtx.destination);
   o.start();o.stop(audioCtx.currentTime+dur);
 }
-const sTap=()=>tone(520,0.07,'sine',0.1);
-const sFly=()=>{tone(380,0.1,'sine',0.14);setTimeout(()=>tone(650,0.18,'sine',0.12),50);};
-const sCrash=()=>tone(110,0.3,'sawtooth',0.16);
-const sWin=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,0.25,'sine',0.15),i*110));
-const sHint=()=>{tone(820,0.09,'triangle',0.1);setTimeout(()=>tone(1040,0.14,'triangle',0.1),80);};
+const sTap=()=>tone(520,0.06,'sine',0.09);
+const sFly=()=>{tone(400,0.08,'sine',0.13);setTimeout(()=>tone(700,0.15,'sine',0.11),40);};
+const sCrash=()=>tone(100,0.25,'sawtooth',0.14);
+const sWin=()=>[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,0.22,'sine',0.13),i*90));
+const sHint=()=>{tone(820,0.08,'triangle',0.09);setTimeout(()=>tone(1040,0.12,'triangle',0.09),70);};
 function toggleSound(){
   soundOn=!soundOn;
-  document.getElementById('soundBtn').textContent=soundOn?'\u{1F50A}':'\u{1F507}';
-  if(soundOn){initAudio();tone(600,0.1,'sine',0.12);}
+  document.getElementById('soundIcon').textContent=soundOn?'\u2600':'\u{1F319}';
+  if(soundOn){initAudio();tone(600,0.1,'sine',0.1);}
 }
 
+// ==================== 箭头颜色 ====================
+const ARROW_COLORS=['#2563eb','#f5b800','#a855f7','#2dd4bf'];
+const CRASH_COLOR='#ef4444';
+const HINT_COLOR='#60a5fa';
+
 // ==================== 关卡数据 ====================
-// path: 拖尾经过的网格点 [[r,c],...] 从尾到头，箭头头在最后一个点
-// dir: 0=上 1=右 2=下 3=左
-// 所有关卡均手工验证可解
+// path: [[r,c],...] 从尾到头，头在最后；dir: 0上1右2下3左；ci: 颜色索引
 const LEVELS=[
-  { // 关卡1 - 教学，4个箭头都能直接飞出
-    size:5,diff:'简单',
-    arrows:[
-      {path:[[0,2],[0,3]],dir:1},
-      {path:[[2,4],[3,4]],dir:2},
-      {path:[[4,2],[4,1]],dir:3},
-      {path:[[2,0],[1,0]],dir:0}
+  { // L1 超简单 2箭头
+    size:5, arrows:[
+      {path:[[1,1],[2,1]],dir:2,ci:0},
+      {path:[[1,3],[2,3]],dir:2,ci:0}
     ]
   },
-  { // 关卡2 - 链式解锁，需要想顺序
-    size:5,diff:'简单',
-    arrows:[
-      {path:[[1,0],[1,1]],dir:1},
-      {path:[[0,3],[1,3]],dir:2},
-      {path:[[3,4],[3,3]],dir:3},
-      {path:[[4,2],[3,2]],dir:0},
-      {path:[[4,0],[4,1]],dir:1},
-      {path:[[2,4],[1,4]],dir:0}
+  { // L2 5箭头
+    size:5, arrows:[
+      {path:[[1,0],[1,1]],dir:1,ci:0},
+      {path:[[0,3],[1,3]],dir:2,ci:1},
+      {path:[[3,4],[3,3]],dir:3,ci:2},
+      {path:[[4,2],[3,2]],dir:0,ci:1},
+      {path:[[2,4],[1,4]],dir:0,ci:2}
     ]
   },
-  { // 关卡3 - 中等，6x6 8箭头
-    size:6,diff:'中等',
-    arrows:[
-      {path:[[0,1],[0,2]],dir:1},
-      {path:[[0,5],[1,5]],dir:2},
-      {path:[[5,4],[5,3]],dir:3},
-      {path:[[5,0],[4,0]],dir:0},
-      {path:[[2,1],[2,2],[2,3]],dir:1},
-      {path:[[1,3],[1,4]],dir:2},
-      {path:[[3,2],[4,2]],dir:0},
-      {path:[[4,4],[3,4]],dir:3}
+  { // L3 6箭头 6x6
+    size:6, arrows:[
+      {path:[[1,2],[1,3]],dir:1,ci:3},
+      {path:[[0,5],[1,5]],dir:2,ci:1},
+      {path:[[5,4],[5,3]],dir:3,ci:2},
+      {path:[[5,0],[4,0]],dir:0,ci:1},
+      {path:[[3,2],[3,3]],dir:1,ci:0},
+      {path:[[3,5],[4,5]],dir:2,ci:2}
     ]
   },
-  { // 关卡4 - 困难，6x6 9箭头
-    size:6,diff:'困难',
-    arrows:[
-      {path:[[0,1],[0,2]],dir:1},
-      {path:[[0,5],[1,5],[2,5]],dir:2},
-      {path:[[5,4],[5,3],[5,2]],dir:3},
-      {path:[[5,0],[4,0],[3,0]],dir:0},
-      {path:[[2,2],[2,3]],dir:1},
-      {path:[[1,3],[1,4]],dir:2},
-      {path:[[3,2],[4,2]],dir:0},
-      {path:[[4,4],[3,4]],dir:3},
-      {path:[[2,1],[1,1]],dir:0}
+  { // L4 7箭头
+    size:6, arrows:[
+      {path:[[0,1],[0,2]],dir:1,ci:0},
+      {path:[[0,5],[1,5],[2,5]],dir:2,ci:1},
+      {path:[[5,4],[5,3]],dir:3,ci:2},
+      {path:[[5,0],[4,0],[3,0]],dir:0,ci:3},
+      {path:[[2,2],[2,3]],dir:1,ci:1},
+      {path:[[1,3],[1,4]],dir:2,ci:2},
+      {path:[[3,2],[4,2]],dir:0,ci:0}
+    ]
+  },
+  { // L5 8箭头
+    size:6, arrows:[
+      {path:[[0,1],[0,2]],dir:1,ci:0},
+      {path:[[1,5],[2,5]],dir:2,ci:1},
+      {path:[[5,4],[5,3]],dir:3,ci:2},
+      {path:[[4,0],[3,0]],dir:0,ci:3},
+      {path:[[2,1],[2,2],[2,3]],dir:1,ci:1},
+      {path:[[1,3],[1,4]],dir:2,ci:2},
+      {path:[[3,2],[4,2]],dir:0,ci:0},
+      {path:[[4,4],[3,4]],dir:3,ci:2}
+    ]
+  },
+  { // L6 9箭头 7x7
+    size:7, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,6],[1,6],[2,6]],dir:2,ci:1},
+      {path:[[6,5],[6,4]],dir:3,ci:2},
+      {path:[[6,0],[5,0],[4,0]],dir:0,ci:3},
+      {path:[[2,2],[2,3],[2,4]],dir:1,ci:1},
+      {path:[[1,4],[1,5]],dir:2,ci:2},
+      {path:[[4,3],[5,3]],dir:0,ci:0},
+      {path:[[5,5],[4,5]],dir:3,ci:2},
+      {path:[[3,1],[2,1]],dir:0,ci:1}
+    ]
+  },
+  { // L7 10箭头
+    size:7, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,6],[1,6],[2,6]],dir:2,ci:1},
+      {path:[[6,5],[6,4],[6,3]],dir:3,ci:2},
+      {path:[[6,0],[5,0],[4,0]],dir:0,ci:3},
+      {path:[[2,2],[2,3],[2,4]],dir:1,ci:1},
+      {path:[[1,4],[1,5]],dir:2,ci:2},
+      {path:[[4,3],[5,3]],dir:0,ci:0},
+      {path:[[5,5],[4,5]],dir:3,ci:2},
+      {path:[[3,1],[2,1]],dir:0,ci:1},
+      {path:[[3,6],[4,6]],dir:2,ci:0}
+    ]
+  },
+  { // L8 12箭头 困难
+    size:7, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,6],[1,6],[2,6]],dir:2,ci:1},
+      {path:[[6,5],[6,4],[6,3]],dir:3,ci:2},
+      {path:[[6,0],[5,0],[4,0]],dir:0,ci:3},
+      {path:[[2,2],[2,3],[2,4]],dir:1,ci:1},
+      {path:[[1,4],[1,5]],dir:2,ci:2},
+      {path:[[4,3],[5,3]],dir:0,ci:0},
+      {path:[[5,5],[4,5]],dir:3,ci:2},
+      {path:[[3,1],[2,1]],dir:0,ci:1},
+      {path:[[3,6],[4,6]],dir:2,ci:0},
+      {path:[[4,2],[4,1]],dir:3,ci:1},
+      {path:[[2,0],[1,0]],dir:0,ci:2}
+    ]
+  },
+  { // L9 11箭头 7x7
+    size:7, arrows:[
+      {path:[[0,1],[0,2]],dir:1,ci:0},
+      {path:[[0,6],[1,6],[2,6]],dir:2,ci:1},
+      {path:[[6,5],[6,4],[6,3]],dir:3,ci:2},
+      {path:[[6,0],[5,0],[4,0]],dir:0,ci:3},
+      {path:[[2,2],[2,3],[2,4]],dir:1,ci:1},
+      {path:[[1,4],[1,5]],dir:2,ci:2},
+      {path:[[4,3],[5,3]],dir:0,ci:0},
+      {path:[[5,5],[4,5]],dir:3,ci:2},
+      {path:[[3,1],[2,1]],dir:0,ci:1},
+      {path:[[3,6],[4,6]],dir:2,ci:0},
+      {path:[[4,2],[4,1]],dir:3,ci:1}
+    ]
+  },
+  { // L10 12箭头 7x7
+    size:7, arrows:[
+      {path:[[0,1],[0,2]],dir:1,ci:0},
+      {path:[[0,6],[1,6],[2,6]],dir:2,ci:1},
+      {path:[[6,5],[6,4],[6,3]],dir:3,ci:2},
+      {path:[[6,0],[5,0],[4,0]],dir:0,ci:3},
+      {path:[[2,2],[2,3],[2,4]],dir:1,ci:1},
+      {path:[[1,4],[1,5]],dir:2,ci:2},
+      {path:[[4,3],[5,3]],dir:0,ci:0},
+      {path:[[5,5],[4,5]],dir:3,ci:2},
+      {path:[[3,1],[2,1]],dir:0,ci:1},
+      {path:[[3,6],[4,6]],dir:2,ci:0},
+      {path:[[4,2],[4,1]],dir:3,ci:1},
+      {path:[[2,0],[1,0]],dir:0,ci:2}
+    ]
+  },
+  { // L11 12箭头 8x8
+    size:8, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,7],[1,7],[2,7]],dir:2,ci:1},
+      {path:[[7,6],[7,5],[7,4]],dir:3,ci:2},
+      {path:[[7,0],[6,0],[5,0]],dir:0,ci:3},
+      {path:[[2,3],[2,4],[2,5]],dir:1,ci:1},
+      {path:[[1,5],[1,6]],dir:2,ci:2},
+      {path:[[5,4],[6,4]],dir:0,ci:0},
+      {path:[[6,6],[5,6]],dir:3,ci:2},
+      {path:[[3,2],[2,2]],dir:0,ci:1},
+      {path:[[3,7],[4,7]],dir:2,ci:0},
+      {path:[[5,3],[5,2]],dir:3,ci:1},
+      {path:[[2,1],[1,1]],dir:0,ci:2}
+    ]
+  },
+  { // L12 13箭头 8x8
+    size:8, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,7],[1,7],[2,7]],dir:2,ci:1},
+      {path:[[7,6],[7,5],[7,4]],dir:3,ci:2},
+      {path:[[7,0],[6,0],[5,0]],dir:0,ci:3},
+      {path:[[2,3],[2,4],[2,5]],dir:1,ci:1},
+      {path:[[1,5],[1,6]],dir:2,ci:2},
+      {path:[[5,4],[6,4]],dir:0,ci:0},
+      {path:[[6,6],[5,6]],dir:3,ci:2},
+      {path:[[3,2],[2,2]],dir:0,ci:1},
+      {path:[[3,7],[4,7]],dir:2,ci:0},
+      {path:[[5,3],[5,2]],dir:3,ci:1},
+      {path:[[2,1],[1,1]],dir:0,ci:2},
+      {path:[[3,0],[2,0]],dir:0,ci:3}
+    ]
+  },
+  { // L13 14箭头 8x8
+    size:8, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,7],[1,7],[2,7]],dir:2,ci:1},
+      {path:[[7,6],[7,5],[7,4]],dir:3,ci:2},
+      {path:[[7,0],[6,0],[5,0]],dir:0,ci:3},
+      {path:[[2,3],[2,4],[2,5]],dir:1,ci:1},
+      {path:[[1,5],[1,6]],dir:2,ci:2},
+      {path:[[5,4],[6,4]],dir:0,ci:0},
+      {path:[[6,6],[5,6]],dir:3,ci:2},
+      {path:[[3,2],[2,2]],dir:0,ci:1},
+      {path:[[3,7],[4,7]],dir:2,ci:0},
+      {path:[[5,3],[5,2]],dir:3,ci:1},
+      {path:[[2,1],[1,1]],dir:0,ci:2},
+      {path:[[3,0],[2,0]],dir:0,ci:3},
+      {path:[[6,2],[6,1]],dir:3,ci:1}
+    ]
+  },
+  { // L14 15箭头 8x8
+    size:8, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,7],[1,7],[2,7]],dir:2,ci:1},
+      {path:[[7,6],[7,5],[7,4]],dir:3,ci:2},
+      {path:[[7,0],[6,0],[5,0]],dir:0,ci:3},
+      {path:[[2,3],[2,4],[2,5]],dir:1,ci:1},
+      {path:[[1,5],[1,6]],dir:2,ci:2},
+      {path:[[5,4],[6,4]],dir:0,ci:0},
+      {path:[[6,6],[5,6]],dir:3,ci:2},
+      {path:[[3,2],[2,2]],dir:0,ci:1},
+      {path:[[3,7],[4,7]],dir:2,ci:0},
+      {path:[[5,3],[5,2]],dir:3,ci:1},
+      {path:[[2,1],[1,1]],dir:0,ci:2},
+      {path:[[3,0],[2,0]],dir:0,ci:3},
+      {path:[[6,2],[6,1]],dir:3,ci:1},
+      {path:[[3,3],[3,4]],dir:1,ci:2}
+    ]
+  },
+  { // L15 16箭头 8x8
+    size:8, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,7],[1,7],[2,7]],dir:2,ci:1},
+      {path:[[7,6],[7,5],[7,4]],dir:3,ci:2},
+      {path:[[7,0],[6,0],[5,0]],dir:0,ci:3},
+      {path:[[2,3],[2,4],[2,5]],dir:1,ci:1},
+      {path:[[1,5],[1,6]],dir:2,ci:2},
+      {path:[[5,4],[6,4]],dir:0,ci:0},
+      {path:[[6,6],[5,6]],dir:3,ci:2},
+      {path:[[3,2],[2,2]],dir:0,ci:1},
+      {path:[[3,7],[4,7]],dir:2,ci:0},
+      {path:[[5,3],[5,2]],dir:3,ci:1},
+      {path:[[2,1],[1,1]],dir:0,ci:2},
+      {path:[[3,0],[2,0]],dir:0,ci:3},
+      {path:[[6,2],[6,1]],dir:3,ci:1},
+      {path:[[3,3],[3,4]],dir:1,ci:2},
+      {path:[[5,1],[4,1]],dir:0,ci:0}
+    ]
+  },
+  { // L16 18箭头 8x8 最终关
+    size:8, arrows:[
+      {path:[[0,2],[0,3]],dir:1,ci:0},
+      {path:[[0,7],[1,7],[2,7]],dir:2,ci:1},
+      {path:[[7,6],[7,5],[7,4]],dir:3,ci:2},
+      {path:[[7,0],[6,0],[5,0]],dir:0,ci:3},
+      {path:[[2,3],[2,4],[2,5]],dir:1,ci:1},
+      {path:[[1,5],[1,6]],dir:2,ci:2},
+      {path:[[5,4],[6,4]],dir:0,ci:0},
+      {path:[[6,6],[5,6]],dir:3,ci:2},
+      {path:[[3,2],[2,2]],dir:0,ci:1},
+      {path:[[3,7],[4,7]],dir:2,ci:0},
+      {path:[[5,3],[5,2]],dir:3,ci:1},
+      {path:[[2,1],[1,1]],dir:0,ci:2},
+      {path:[[3,0],[2,0]],dir:0,ci:3},
+      {path:[[6,2],[6,1]],dir:3,ci:1},
+      {path:[[3,3],[3,4]],dir:1,ci:2},
+      {path:[[5,1],[4,1]],dir:0,ci:0},
+      {path:[[6,7],[5,7]],dir:2,ci:1},
+      {path:[[7,2],[7,1]],dir:3,ci:2}
     ]
   }
 ];
@@ -244,16 +478,17 @@ const LEVELS=[
 // ==================== 游戏引擎 ====================
 const canvas=document.getElementById('gameCanvas');
 const ctx=canvas.getContext('2d');
-const DR=[-1,0,1,0], DC=[0,1,0,-1]; // 上右下左
+const DR=[-1,0,1,0], DC=[0,1,0,-1];
 
-let GRID=5, cell=50, boardPx=0, ox=0, oy=0;
-let arrows=[], curLevel=0, hearts=3, hints=3, remaining=0;
+let GRID=5, cell=50, ox=0, oy=0;
+let arrows=[], curLevel=0, hearts=3, coins=0, remaining=0;
 let animating=false, hintId=-1, started=false;
+let levelStartTime=0, levelTimer=null, hintCount=50;
 
 function resize(){
   const wrap=document.querySelector('.canvas-wrap');
-  const mw=Math.min(wrap.clientWidth-16,400);
-  const mh=window.innerHeight-290;
+  const mw=Math.min(wrap.clientWidth-16,420);
+  const mh=window.innerHeight-300;
   const sz=Math.min(mw,mh);
   canvas.style.width=sz+'px';
   canvas.style.height=sz+'px';
@@ -261,9 +496,22 @@ function resize(){
   canvas.width=sz*dpr;canvas.height=sz*dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
   cell=sz/(GRID+1);
-  boardPx=cell*GRID;
+  const boardPx=cell*GRID;
   ox=(sz-boardPx)/2;
   oy=(sz-boardPx)/2;
+}
+
+function startTimer(){
+  levelStartTime=Date.now();
+  if(levelTimer)clearInterval(levelTimer);
+  levelTimer=setInterval(()=>{
+    const t=((Date.now()-levelStartTime)/1000).toFixed(1);
+    document.getElementById('timeDisplay').textContent=t+'s';
+  },100);
+}
+function stopTimer(){
+  if(levelTimer){clearInterval(levelTimer);levelTimer=null;}
+  return ((Date.now()-levelStartTime)/1000).toFixed(1);
 }
 
 function loadLevel(idx){
@@ -271,25 +519,19 @@ function loadLevel(idx){
   const lv=LEVELS[idx];
   GRID=lv.size;
   arrows=lv.arrows.map((a,i)=>({
-    id:i,path:a.path.map(p=>[...p]),dir:a.dir,
+    id:i,path:a.path.map(p=>[...p]),dir:a.dir,ci:a.ci,
     offset:0,flying:false,crashed:false,visible:true
   }));
-  hearts=3;hints=3;remaining=arrows.length;
+  hearts=3;remaining=arrows.length;
   hintId=-1;animating=false;
   document.getElementById('levelNum').textContent=idx+1;
-  document.getElementById('diffTag').textContent=lv.diff;
-  updateUI();resize();draw();
+  document.getElementById('heartCount').textContent=hearts;
+  document.getElementById('coinCount').textContent=coins;
+  document.getElementById('timeDisplay').textContent='0.0s';
+  resize();draw();
+  if(started)startTimer();
 }
 
-function updateUI(){
-  document.getElementById('remainCount').textContent=remaining;
-  document.getElementById('hintBadge').textContent=hints;
-  document.querySelectorAll('#hearts .heart').forEach((h,i)=>{
-    h.classList.toggle('lost',i>=hearts);
-  });
-}
-
-// 箭头是否完全飞出棋盘
 function fullyOut(a){
   const off=Math.floor(a.offset);
   for(const[r,c]of a.path){
@@ -299,29 +541,22 @@ function fullyOut(a){
   return true;
 }
 
-// 检测碰撞：箭头移动到nextOff时，新进入的格子是否被其他箭头占据
 function collide(a,nextOff){
-  // 新位置占据的格子
   const newCells=new Set();
   for(const[r,c]of a.path){
     const nr=r+DR[a.dir]*nextOff, nc=c+DC[a.dir]*nextOff;
     if(nr>=0&&nr<GRID&&nc>=0&&nc<GRID)newCells.add(nr+','+nc);
   }
   if(newCells.size===0)return false;
-  // 旧位置占据的格子（前一步）
   const prevOff=nextOff-1;
   const oldCells=new Set();
   for(const[r,c]of a.path){
     const nr=r+DR[a.dir]*prevOff, nc=c+DC[a.dir]*prevOff;
     if(nr>=0&&nr<GRID&&nc>=0&&nc<GRID)oldCells.add(nr+','+nc);
   }
-  // 新进入的格子 = 新位置 - 旧位置
   let hasNew=false;
-  for(const cell of newCells){
-    if(!oldCells.has(cell)){hasNew=true;break;}
-  }
+  for(const k of newCells){if(!oldCells.has(k)){hasNew=true;break;}}
   if(!hasNew)return false;
-  // 检查新进入的格子是否被其他箭头占据
   for(const o of arrows){
     if(o.id===a.id||!o.visible)continue;
     const oo=Math.floor(o.offset);
@@ -337,14 +572,13 @@ function collide(a,nextOff){
 function draw(){
   const sz=parseFloat(canvas.style.width);
   ctx.clearRect(0,0,sz,sz);
-  // 点阵背景
-  ctx.fillStyle='#e4e4ea';
+  // 点阵
+  ctx.fillStyle='#1e3050';
   for(let r=0;r<=GRID;r++)for(let c=0;c<=GRID;c++){
     ctx.beginPath();
-    ctx.arc(ox+c*cell,oy+r*cell,2.2,0,Math.PI*2);
+    ctx.arc(ox+c*cell,oy+r*cell,2.5,0,Math.PI*2);
     ctx.fill();
   }
-  // 箭头
   for(const a of arrows)if(a.visible)drawArrow(a);
 }
 
@@ -353,12 +587,12 @@ function drawArrow(a){
   const dx=DC[a.dir]*off*cell, dy=DR[a.dir]*off*cell;
   const pts=a.path.map(([r,c])=>[ox+(c+0.5)*cell+dx, oy+(r+0.5)*cell+dy]);
 
-  let col='#1a1a3e';
-  if(a.crashed)col='#e24444';
-  if(a.id===hintId)col='#4a7dff';
+  let col=ARROW_COLORS[a.ci%ARROW_COLORS.length];
+  if(a.crashed)col=CRASH_COLOR;
+  if(a.id===hintId)col=HINT_COLOR;
 
   ctx.strokeStyle=col;
-  ctx.lineWidth=cell*0.42;
+  ctx.lineWidth=cell*0.44;
   ctx.lineCap='round';
   ctx.lineJoin='round';
   ctx.beginPath();
@@ -370,7 +604,7 @@ function drawArrow(a){
   const h=pts[pts.length-1];
   const p=pts[pts.length-2]||[h[0]-DC[a.dir]*10,h[1]-DR[a.dir]*10];
   const ang=Math.atan2(h[1]-p[1],h[0]-p[0]);
-  const ah=cell*0.36;
+  const ah=cell*0.38;
   ctx.fillStyle=col;
   ctx.beginPath();
   ctx.moveTo(h[0]+Math.cos(ang)*ah*0.85,h[1]+Math.sin(ang)*ah*0.85);
@@ -379,7 +613,6 @@ function drawArrow(a){
   ctx.closePath();ctx.fill();
 }
 
-// 点击
 canvas.addEventListener('pointerdown',e=>{
   if(animating||!started)return;
   initAudio();
@@ -393,7 +626,7 @@ canvas.addEventListener('pointerdown',e=>{
 
 function hitArrow(x,y,a){
   const dx=DC[a.dir]*a.offset*cell, dy=DR[a.dir]*a.offset*cell;
-  const r=cell*0.48;
+  const r=cell*0.5;
   for(const[cr,cc]of a.path){
     const cx=ox+(cc+0.5)*cell+dx, cy=oy+(cr+0.5)*cell+dy;
     if(Math.hypot(x-cx,y-cy)<r)return true;
@@ -403,29 +636,35 @@ function hitArrow(x,y,a){
 
 function fly(a){
   a.flying=true;animating=true;hintId=-1;sTap();
-  const speed=0.075;
+  const speed=0.12; // 加快动画速度
   let lastInt=0;
   function step(){
     a.offset+=speed;
     const ci=Math.floor(a.offset);
-    // 刚跨过整数边界时检测碰撞
     if(ci>lastInt && ci>0){
       lastInt=ci;
       if(collide(a,ci)){
         a.crashed=true;sCrash();draw();
+        hearts--;
+        document.getElementById('heartCount').textContent=hearts;
+        showBlocked();
         setTimeout(()=>{
           a.crashed=false;a.flying=false;a.offset=0;
-          hearts--;animating=false;updateUI();draw();
-          if(hearts<=0)setTimeout(showLose,350);
-        },450);
+          animating=false;draw();
+          if(hearts<=0)setTimeout(showLose,300);
+        },400);
         return;
       }
     }
-    // 是否完全飞出
     if(fullyOut(a)){
       a.visible=false;a.flying=false;remaining--;
-      sFly();animating=false;updateUI();draw();
-      if(remaining===0)setTimeout(showWin,350);
+      sFly();animating=false;draw();
+      if(remaining===0){
+        const finalTime=stopTimer();
+        coins+=100;
+        document.getElementById('coinCount').textContent=coins;
+        setTimeout(()=>showWin(finalTime),300);
+      }
       return;
     }
     draw();
@@ -434,19 +673,48 @@ function fly(a){
   requestAnimationFrame(step);
 }
 
+function showBlocked(){
+  const t=document.getElementById('blockedToast');
+  t.textContent=`Blocked! ${hearts} ${hearts===1?'life':'lives'} left`;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1200);
+}
+
 // 提示
 function useHint(){
-  if(animating||!started||hints<=0)return;
+  if(animating||!started||hintCount<=0)return;
   initAudio();sHint();
   for(const a of arrows){
     if(!a.visible||a.flying)continue;
     let ok=true;
     for(let o=1;o<=GRID+3;o++)if(collide(a,o)){ok=false;break;}
     if(ok){
-      hintId=a.id;hints--;updateUI();draw();
-      setTimeout(()=>{hintId=-1;draw();},2200);
+      hintId=a.id;hintCount--;
+      document.getElementById('hintSub').textContent='('+hintCount+')';
+      draw();
+      setTimeout(()=>{hintId=-1;draw();},2000);
       return;
     }
+  }
+}
+
+// 纸屑效果
+function spawnConfetti(){
+  const colors=['#f5b800','#2563eb','#a855f7','#2dd4bf','#ef4444','#22c55e'];
+  for(let i=0;i<30;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.top='-20px';
+    document.body.appendChild(el);
+    const dur=1500+Math.random()*1500;
+    const xMove=(Math.random()-0.5)*200;
+    el.animate([
+      {transform:'translate(0,0) rotate(0deg)',opacity:1},
+      {transform:`translate(${xMove}px,100vh) rotate(${Math.random()*720}deg)`,opacity:0.6}
+    ],{duration:dur,easing:'ease-in'});
+    setTimeout(()=>el.remove(),dur);
   }
 }
 
@@ -459,12 +727,23 @@ function nextLevel(){
   document.getElementById('winPopup').classList.remove('show');
   loadLevel((curLevel+1)%LEVELS.length);
 }
-function showWin(){sWin();document.getElementById('winPopup').classList.add('show');}
-function showLose(){document.getElementById('losePopup').classList.add('show');}
-function goHome(){document.getElementById('homePopup').classList.add('show');started=false;}
+function showWin(t){
+  sWin();spawnConfetti();
+  document.getElementById('winTime').textContent=t+'s';
+  document.getElementById('winPopup').classList.add('show');
+}
+function showLose(){
+  stopTimer();
+  document.getElementById('losePopup').classList.add('show');
+}
+function goHome(){
+  stopTimer();
+  document.getElementById('homePopup').classList.add('show');
+  started=false;
+}
 function startGame(){
   document.getElementById('homePopup').classList.remove('show');
-  started=true;initAudio();loadLevel(0);
+  started=true;initAudio();coins=0;loadLevel(0);
 }
 
 window.addEventListener('resize',()=>{resize();draw();});
